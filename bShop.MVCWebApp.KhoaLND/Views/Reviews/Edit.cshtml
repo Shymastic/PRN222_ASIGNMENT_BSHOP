@@ -1,0 +1,72 @@
+﻿@model bShop.Entities.KhoaLND.Models.Review
+
+@{
+    ViewData["Title"] = "Edit Review";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-warning text-dark">
+            <h4 class="mb-0">
+                <i class="bi bi-pencil-square me-2"></i> Edit Review
+            </h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <input type="hidden" asp-for="ReviewId" />
+
+                <div class="mb-3">
+                    <label class="form-label">Product</label>
+                    <input class="form-control" value="@Model.Product?.ProductName" disabled />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Buyer</label>
+                    <input class="form-control" value="@Model.BuyerId" disabled />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Order Detail</label>
+                    <input class="form-control" value="@Model.OrderDetailId" disabled />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Rating" class="form-label">Rating (1–5)</label>
+                    <input asp-for="Rating"
+                           type="number"
+                           min="1"
+                           max="5"
+                           class="form-control" />
+                    <span asp-validation-for="Rating" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Comment" class="form-label">Comment</label>
+                    <textarea asp-for="Comment"
+                              rows="3"
+                              class="form-control"></textarea>
+                    <span asp-validation-for="Comment" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-warning">
+                        <i class="bi bi-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
