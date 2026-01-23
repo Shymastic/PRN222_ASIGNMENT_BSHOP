@@ -48,7 +48,7 @@ namespace bShop.MVCWebApp.KhoaLND.Controllers
                     Response.Cookies.Append("UserName", userAccount.FullName);
                     Response.Cookies.Append("Role", userAccount.RoleId.ToString());
 
-                    return RedirectToAction("Index", "Reviews");
+                    return RedirectToAction("Index", "Home");
                 }
             }
 
@@ -68,6 +68,9 @@ namespace bShop.MVCWebApp.KhoaLND.Controllers
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return RedirectToAction("Login");
         }
-
+        public IActionResult Forbidden()
+        {
+            return View();
+        }
     }
 }
