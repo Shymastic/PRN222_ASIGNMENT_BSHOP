@@ -13,7 +13,7 @@ namespace bShop.Repositories.KhoaLND
         public async Task<UserAccount> Login(string email, string password)
         {
             return await Task.Run(() => _context.UserAccounts
-                .FirstOrDefault(ua => ua.Email == email && ua.Password == password));
+                .FirstOrDefault(ua => ua.Email == email && ua.Password == password && ua.IsActive == true));
         }
 
     }

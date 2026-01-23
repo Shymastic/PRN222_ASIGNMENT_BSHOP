@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using bShop.Entities.KhoaLND.Models;
 using bShop.Repositories.KhoaLND.DBContext;
 using bShop.Services.KhoaLND;
+using Microsoft.AspNetCore.Authorization;
 
 namespace bShop.MVCWebApp.KhoaLND.Controllers
 {
@@ -19,7 +20,7 @@ namespace bShop.MVCWebApp.KhoaLND.Controllers
         {
             _reviewSerivce = reviewService;
         }
-
+        [Authorize(Roles ="1,2,3")]
         // GET: Reviews
         public async Task<IActionResult> Index(int? rating, string productName, string buyerName)
         {
@@ -34,7 +35,7 @@ namespace bShop.MVCWebApp.KhoaLND.Controllers
             ViewData["BuyerName"] = buyerName;
             return View(reviews);
         }
-
+        [Authorize(Roles = "1,2,3")]
         // GET: Reviews/Details/5
         public async Task<IActionResult> Details(int? id)
         {
@@ -49,7 +50,7 @@ namespace bShop.MVCWebApp.KhoaLND.Controllers
             return View(review);
         }
 
-
+        [Authorize(Roles = "1,2")]
         // GET: Reviews/Create
         public async Task<IActionResult> Create()
         {
@@ -76,6 +77,7 @@ namespace bShop.MVCWebApp.KhoaLND.Controllers
         // POST: Reviews/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [Authorize(Roles = "1,2")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("ReviewId,ProductId,BuyerId,OrderDetailId,Rating,Comment")] Review review)
@@ -130,7 +132,7 @@ namespace bShop.MVCWebApp.KhoaLND.Controllers
                 return View(review);
             }
         }
-
+        [Authorize(Roles = "1")]
         // GET: Reviews/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
@@ -167,6 +169,7 @@ namespace bShop.MVCWebApp.KhoaLND.Controllers
         // POST: Reviews/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [Authorize(Roles = "1")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("ReviewId,Rating,Comment")] Review review)
@@ -215,7 +218,7 @@ namespace bShop.MVCWebApp.KhoaLND.Controllers
             );
             return View(review);
         }
-
+        [Authorize(Roles = "1")]
         // GET: Reviews/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
@@ -232,7 +235,7 @@ namespace bShop.MVCWebApp.KhoaLND.Controllers
 
             return View(review);
         }
-
+        [Authorize(Roles = "1")]
         // POST: Reviews/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]

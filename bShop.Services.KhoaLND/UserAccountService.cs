@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace bShop.Services.KhoaLND
 {
-    public class UserAccountService
+    public class UserAccountService : IUserAccountService
     {
         private readonly UserAccountRepository _userAccountRepository;
         public UserAccountService(UserAccountRepository userAccountRepository)
