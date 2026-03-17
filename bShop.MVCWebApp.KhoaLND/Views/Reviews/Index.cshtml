@@ -153,6 +153,60 @@
                     }
                 </tbody>
             </table>
+            <div class="card-footer">
+                <nav>
+                    <ul id="pagination" class="pagination justify-content-center"></ul>
+                </nav>
+            </div>
         </div>
     </div>
+    
+
 </div>
+<script>
+    const currentPage = @ViewData["CurrentPage"];
+    const totalPages = @ViewData["TotalPages"];
+
+    const rating = "@ViewData["Rating"]";
+    const productName = "@ViewData["ProductName"]";
+    const buyerName = "@ViewData["BuyerName"]";
+
+    const pagination = document.getElementById("pagination");
+
+    function createPageItem(page, text = null, active = false) {
+
+        const li = document.createElement("li");
+        li.className = "page-item " + (active ? "active" : "");
+
+        const a = document.createElement("a");
+        a.className = "page-link";
+        a.innerText = text || page;
+
+        const params = new URLSearchParams({
+            page: page,
+            rating: rating,
+            productName: productName,
+            buyerName: buyerName
+        });
+
+        a.href = "?" + params.toString();
+
+        li.appendChild(a);
+        pagination.appendChild(li);
+    }
+
+    if (totalPages > 1) {
+
+        if (currentPage > 1) {
+            createPageItem(currentPage - 1, "«");
+        }
+
+        for (let i = 1; i <= totalPages; i++) {
+            createPageItem(i, null, i === currentPage);
+        }
+
+        if (currentPage < totalPages) {
+            createPageItem(currentPage + 1, "»");
+        }
+    }
+</script>

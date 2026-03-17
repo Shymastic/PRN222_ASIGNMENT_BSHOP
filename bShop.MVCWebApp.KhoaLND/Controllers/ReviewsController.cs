@@ -22,9 +22,9 @@ namespace bShop.MVCWebApp.KhoaLND.Controllers
         }
         [Authorize(Roles ="1,2,3")]
         // GET: Reviews
-        public async Task<IActionResult> Index(int? rating, string productName, string buyerName)
+        public async Task<IActionResult> Index(int? rating, string productName, string buyerName, int page)
         {
-            var reviews = await _reviewSerivce.SearchReviewsAsync(
+            var search = await _reviewSerivce.SearchReviewsAsync(
     rating,
     productName,
     buyerName
@@ -33,6 +33,14 @@ namespace bShop.MVCWebApp.KhoaLND.Controllers
             ViewData["Rating"] = rating;
             ViewData["ProductName"] = productName;
             ViewData["BuyerName"] = buyerName;
+            int pageSize = 10;
+            int totalReviews = search.Count();
+            var reviews = search
+                .Skip((page - 1) * 10)
+                .Take(10)
+                .ToList();
+            ViewData["CurrentPage"] = page;
+            ViewData["TotalPages"] = (int)Math.Ceiling(totalReviews / (double)pageSize);
             return View(reviews);
         }
         [Authorize(Roles = "1,2,3")]
